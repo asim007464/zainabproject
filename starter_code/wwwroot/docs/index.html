@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="corporate">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>API v2 reference — Event App</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css"/>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="/css/site.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-base-200 p-6">
+<div class="container mx-auto max-w-5xl">
+    <p class="text-sm text-primary font-semibold mb-2"><a href="/" class="link link-primary">← Back to app</a></p>
+    <h1 class="text-3xl font-bold text-base-content">REST API — <span class="kbd-path">/api/v2</span></h1>
+    <p class="text-base-content/80 mt-2 max-w-2xl">
+        Assessment 2 endpoints. Send <code class="text-sm bg-base-300 px-1 rounded">Authorization: Bearer &lt;token&gt;</code> for protected routes.
+        Guest = no header. Demo tokens are in <code class="text-sm">appsettings.json</code> under <code class="text-sm">SeedTokens</code>.
+    </p>
+
+    <div class="overflow-x-auto mt-8 rounded-box border border-base-300 bg-base-100 shadow">
+        <table class="table table-zebra table-sm">
+            <thead>
+            <tr>
+                <th>Method</th>
+                <th>Path</th>
+                <th>Access</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Auth</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/auth/register</code></td><td>Anonymous</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/auth/me</code></td><td>Bearer</td></tr>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Events</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/events</code></td><td>Anonymous (query: category, search, title, description, location)</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/events/{id}</code></td><td>Anonymous</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/events</code></td><td>Admin</td></tr>
+            <tr><td>PUT</td><td><code>/api/v2/events/{id}</code></td><td>Admin</td></tr>
+            <tr><td>DELETE</td><td><code>/api/v2/events/{id}</code></td><td>Admin</td></tr>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Organizers</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/organizers</code></td><td>Anonymous</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/organizers/{id}</code></td><td>Anonymous</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/organizers</code></td><td>Admin</td></tr>
+            <tr><td>PUT</td><td><code>/api/v2/organizers/{id}</code></td><td>Admin</td></tr>
+            <tr><td>DELETE</td><td><code>/api/v2/organizers/{id}</code></td><td>Admin</td></tr>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Comments (per event)</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/comments/{eventId}</code></td><td>Anonymous</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/comments/{eventId}/{commentId}</code></td><td>Anonymous</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/comments/{eventId}</code></td><td>User or Admin</td></tr>
+            <tr><td>PUT</td><td><code>/api/v2/comments/{eventId}/{commentId}</code></td><td>User or Admin (own rules in API)</td></tr>
+            <tr><td>DELETE</td><td><code>/api/v2/comments/{eventId}/{commentId}</code></td><td>User or Admin</td></tr>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Messages (contact)</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/messages</code></td><td>Admin</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/messages/{id}</code></td><td>Admin</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/messages</code></td><td>Anonymous</td></tr>
+            <tr><td>DELETE</td><td><code>/api/v2/messages/{id}</code></td><td>Admin</td></tr>
+            <tr><td colspan="3" class="font-semibold bg-base-200">Bookings</td></tr>
+            <tr><td>POST</td><td><code>/api/v2/bookings</code></td><td>User or Admin (body: <code>eventId</code>)</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/bookings</code></td><td>User (own) / Admin (all)</td></tr>
+            <tr><td>GET</td><td><code>/api/v2/bookings/{id}</code></td><td>Owner or Admin</td></tr>
+            <tr><td>DELETE</td><td><code>/api/v2/bookings/{id}</code></td><td>Owner or Admin (cancel)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

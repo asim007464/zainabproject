@@ -1,0 +1,37 @@
+Assessment 2 — Ayvent / starter_code layout
+=============================================
+
+Solution root: starter_code/
+
+Program.cs
+  ASP.NET Core host: Razor Pages, controllers, static files, optional legacy api.dll pipeline.
+
+Api/V2/
+  ApiV2Routes.cs          — constant prefix "api/v2" (matches module spec).
+  Mapping/ApiMapping.cs   — entity → JSON DTOs for API responses.
+  Controllers/            — REST controllers for /api/v2/* (events, organizers, comments, messages, bookings, auth).
+
+Models/Entities/
+  Domain types: AuthTokenEntity, Organizer, Event, Comment, Message, Booking, Roles.
+
+Data/
+  AppDbContext.cs, DbInitializer.cs — SQLite + EF Core, seed demo tokens and sample data.
+
+Infrastructure/DependencyInjection/
+  ApiV2ServiceRegistration.cs — AddApiV2Infrastructure: DbContext path, bearer token authentication.
+
+Authentication/
+  TokenAuthenticationHandler — validates Authorization: Bearer <token>.
+
+Extensions/, Middleware/
+  Claims helpers, root redirect, etc.
+
+wwwroot/
+  index.html, css/site.css, js/site.js — UI calling /api/v2.
+  docs/index.html — static list of v2 endpoints (for markers / your report).
+
+appsettings.json
+  V2DbFile, SeedTokens (Admin/User), UseLegacyApi (default false).
+
+Legacy template (optional)
+  When UseLegacyApi is true, api.dll registration runs alongside v2.

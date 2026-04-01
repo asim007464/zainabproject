@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="corporate">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Event booking — browse events, register, book tickets, and contact organizers."/>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css"/>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="/css/site.css" rel="stylesheet"/>
+    <title>Event App — Bookings &amp; events</title>
+</head>
+<body class="min-h-screen bg-base-200 flex flex-col">
+<!-- Top bar -->
+<header class="navbar bg-base-100 shadow-md sticky top-0 z-50 border-b border-base-300 px-2 lg:px-4">
+    <div class="navbar-start gap-2">
+        <details class="dropdown lg:hidden">
+            <summary class="btn btn-ghost btn-square list-none cursor-pointer" aria-label="Open menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </summary>
+            <ul class="menu menu-sm dropdown-content z-[60] mt-2 p-2 shadow-lg bg-base-100 rounded-box w-56 border border-base-300">
+                <li><a href="#auth-section">1. Sign in</a></li>
+                <li><a href="#events-section">2. Events</a></li>
+                <li><a href="#bookings-section">3. Bookings</a></li>
+                <li><a href="#create-event-section">4. Create event</a></li>
+                <li><a href="#contact-section">5. Contact</a></li>
+                <li><a href="#admin-messages-section">6. Admin inbox</a></li>
+            </ul>
+        </details>
+        <a class="btn btn-ghost text-lg sm:text-xl font-bold tracking-tight" href="#">Event App</a>
+    </div>
+    <div class="navbar-center hidden lg:flex max-w-xl">
+        <ul class="menu menu-horizontal menu-sm px-1 gap-0 flex-nowrap text-sm">
+            <li><a class="rounded-btn" href="#auth-section" title="Sign in or use demo tokens">Sign in</a></li>
+            <li><a class="rounded-btn" href="#events-section">Events</a></li>
+            <li><a class="rounded-btn" href="#bookings-section">Bookings</a></li>
+            <li><a class="rounded-btn" href="#create-event-section">Create</a></li>
+            <li><a class="rounded-btn" href="#contact-section">Contact</a></li>
+            <li><a class="rounded-btn" href="#admin-messages-section">Admin</a></li>
+        </ul>
+    </div>
+    <div class="navbar-end">
+        <span id="auth-badge" class="badge badge-lg badge-ghost border border-base-300" title="Current session">Guest</span>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero min-h-[220px] bg-gradient-to-br from-primary/15 via-base-100 to-secondary/10 border-b border-base-300">
+    <div class="hero-content text-center px-4 py-10 max-w-3xl">
+        <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-wider text-primary mb-2">Assessment 2 · REST API</p>
+            <h1 class="text-4xl sm:text-5xl font-bold text-base-content leading-tight">Find and book events</h1>
+            <p class="prose-readable mx-auto text-base-content/80 mt-4 text-left sm:text-center">
+                This page talks to <span class="kbd-path">/api/v2</span> on the same server.
+                <strong class="text-base-content">Guests</strong> can browse.
+                <strong class="text-base-content">Users</strong> can book and comment.
+                <strong class="text-base-content">Admins</strong> can create events and read contact messages.
+            </p>
+            <button type="button" id="btn-get-started" class="btn btn-primary btn-lg mt-8 min-w-[240px] shadow-lg">
+                Go to sign in
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Quick steps -->
+<section class="bg-base-100 border-b border-base-300 py-8 px-4" aria-label="How it works">
+    <div class="container mx-auto max-w-5xl">
+        <h2 class="text-center text-lg font-semibold text-base-content mb-6">How to use this page</h2>
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <li class="flex gap-3 p-4 rounded-box bg-base-200 border border-base-300">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-content font-bold text-sm" aria-hidden="true">1</span>
+                <div>
+                    <p class="font-semibold text-base-content">Browse or filter</p>
+                    <p class="text-base-content/70 mt-1">Open <strong>Events</strong> — no account needed. Use filters to narrow results.</p>
+                </div>
+            </li>
+            <li class="flex gap-3 p-4 rounded-box bg-base-200 border border-base-300">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-content font-bold text-sm" aria-hidden="true">2</span>
+                <div>
+                    <p class="font-semibold text-base-content">Sign in</p>
+                    <p class="text-base-content/70 mt-1">Register your name or use a <strong>demo User / Admin</strong> token to unlock booking and admin tools.</p>
+                </div>
+            </li>
+            <li class="flex gap-3 p-4 rounded-box bg-base-200 border border-base-300">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-accent-content font-bold text-sm" aria-hidden="true">3</span>
+                <div>
+                    <p class="font-semibold text-base-content">Book &amp; interact</p>
+                    <p class="text-base-content/70 mt-1">Book seats from an event card, post comments, or (Admin) create events and read messages.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<main class="container mx-auto px-4 py-10 max-w-5xl flex-1 flex flex-col gap-10">
+
+    <!-- Authentication -->
+    <section id="auth-section" class="page-section card bg-base-100 shadow-lg border border-base-300 overflow-hidden">
+        <div class="bg-primary/10 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">1. Sign in</h2>
+            <p class="text-sm text-base-content/70 mt-1">Who you are sets what you can do (Guest / User / Admin).</p>
+        </div>
+        <div class="card-body gap-5">
+            <div class="flex flex-wrap gap-2 text-xs">
+                <span class="badge badge-outline gap-1">Guest = browse only</span>
+                <span class="badge badge-info badge-outline gap-1">User = book + comment</span>
+                <span class="badge badge-error badge-outline gap-1">Admin = full control</span>
+            </div>
+
+            <div class="rounded-box bg-base-200 p-4 border border-base-300">
+                <p class="text-sm font-medium text-base-content mb-2">Quick demo (matches <span class="kbd-path">appsettings.json</span> seed tokens)</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-demo-user" class="btn btn-sm btn-outline btn-info">Use demo User</button>
+                    <button type="button" id="btn-demo-admin" class="btn btn-sm btn-outline btn-error">Use demo Admin</button>
+                </div>
+            </div>
+
+            <div>
+                <p class="text-sm font-semibold mb-2">Or register a new <strong>User</strong> token</p>
+                <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
+                    <label class="form-control flex-1 min-w-0">
+                        <span class="label-text font-medium">Your full name</span>
+                        <input type="text" id="auth-fullname" class="input input-bordered w-full" placeholder="e.g. Jane Developer" autocomplete="name"/>
+                    </label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-create-token" class="btn btn-primary">Register</button>
+                        <button type="button" id="btn-clear-token" class="btn btn-ghost">Sign out</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="auth-message" class="alert hidden text-sm" role="status"></div>
+
+            <div class="form-control">
+                <span class="label-text font-medium">Active token (sent as <code class="text-xs kbd-path">Authorization: Bearer …</code>)</span>
+                <textarea id="token-display" class="textarea textarea-bordered font-mono text-xs leading-relaxed mt-1" rows="2" readonly placeholder="—"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events-section" class="page-section card bg-base-100 shadow-lg border border-base-300 overflow-hidden">
+        <div class="bg-secondary/10 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">2. Events</h2>
+            <p class="text-sm text-base-content/70 mt-1">Search and load events — everyone can view. Organizer and comments load with each event.</p>
+        </div>
+        <div class="card-body gap-5">
+            <fieldset class="filter-panel border-0 min-w-0">
+                <legend class="float-left w-full mb-3 text-sm font-semibold text-base-content">Search filters <span class="font-normal text-base-content/60">(all optional)</span></legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 clear-both">
+                    <label class="form-control">
+                        <span class="label-text text-xs font-medium">Category <span class="text-base-content/50">exact</span></span>
+                        <input type="text" id="filter-category" class="input input-bordered input-sm w-full" placeholder="Tech, Music…"/>
+                    </label>
+                    <label class="form-control sm:col-span-2">
+                        <span class="label-text text-xs font-medium">Keyword search</span>
+                        <input type="text" id="filter-search" class="input input-bordered input-sm w-full" placeholder="Searches title, description, and location"/>
+                    </label>
+                    <label class="form-control">
+                        <span class="label-text text-xs font-medium">Title contains</span>
+                        <input type="text" id="filter-title" class="input input-bordered input-sm w-full" placeholder="Partial match"/>
+                    </label>
+                    <label class="form-control">
+                        <span class="label-text text-xs font-medium">Description contains</span>
+                        <input type="text" id="filter-description" class="input input-bordered input-sm w-full" placeholder="Partial match"/>
+                    </label>
+                    <label class="form-control">
+                        <span class="label-text text-xs font-medium">Location contains</span>
+                        <input type="text" id="filter-location" class="input input-bordered input-sm w-full" placeholder="City or venue"/>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-load-events" class="btn btn-primary">Load / refresh events</button>
+                <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-outline">Clear filters</button>
+            </div>
+            <div id="events-alert" class="alert hidden text-sm" role="status"></div>
+            <div id="events-loading" class="hidden flex justify-center py-10" aria-live="polite" aria-busy="true">
+                <span class="loading loading-spinner loading-lg text-primary"></span>
+            </div>
+            <div id="events-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6" role="list"></div>
+        </div>
+    </section>
+
+    <!-- Bookings -->
+    <section id="bookings-section" class="page-section card bg-base-100 shadow-lg border border-base-300 overflow-hidden">
+        <div class="bg-accent/10 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">3. My bookings</h2>
+            <p class="text-sm text-base-content/70 mt-1">Signed-in <strong>Users</strong> see their tickets. <strong>Admins</strong> see every booking.</p>
+        </div>
+        <div class="card-body gap-4">
+            <button type="button" id="btn-load-bookings" class="btn btn-primary btn-sm w-fit">Refresh list</button>
+            <div id="bookings-alert" class="alert hidden text-sm" role="status"></div>
+            <div id="bookings-list" class="min-h-[3rem] rounded-box bg-base-200/50 p-4 border border-dashed border-base-300"></div>
+        </div>
+    </section>
+
+    <!-- Create event -->
+    <section id="create-event-section" class="page-section card bg-base-100 shadow-lg border border-base-300 overflow-hidden">
+        <div class="bg-error/10 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">4. Create event <span class="text-sm font-normal text-error">(Admin only)</span></h2>
+            <p class="text-sm text-base-content/70 mt-1">Required: category, title, description, location. Other fields are optional.</p>
+        </div>
+        <div class="card-body gap-4">
+            <form id="form-create-event" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Category <span class="text-error">*</span></span>
+                    <input name="category" class="input input-bordered" required placeholder="e.g. Tech"/>
+                </label>
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Title <span class="text-error">*</span></span>
+                    <input name="title" class="input input-bordered" required placeholder="Event name"/>
+                </label>
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Description <span class="text-error">*</span></span>
+                    <textarea name="description" class="textarea textarea-bordered min-h-[6rem]" rows="3" required placeholder="What attendees should know"></textarea>
+                </label>
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Location <span class="text-error">*</span></span>
+                    <input name="location" class="input input-bordered" required placeholder="City or address"/>
+                </label>
+                <label class="form-control">
+                    <span class="label-text font-medium">Event date <span class="text-base-content/50 font-normal">(optional)</span></span>
+                    <input name="eventDate" type="datetime-local" class="input input-bordered"/>
+                </label>
+                <label class="form-control">
+                    <span class="label-text font-medium">Organizer ID <span class="text-base-content/50 font-normal">(optional)</span></span>
+                    <input name="organizerId" type="number" min="1" class="input input-bordered" placeholder="From database"/>
+                </label>
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Image URLs <span class="text-base-content/50 font-normal">(optional, comma-separated)</span></span>
+                    <input name="imageUrls" class="input input-bordered" placeholder="https://… , https://…"/>
+                </label>
+                <div class="md:col-span-2">
+                    <button type="submit" class="btn btn-primary">Create event</button>
+                </div>
+            </form>
+            <div id="create-event-alert" class="alert hidden text-sm" role="status"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact-section" class="page-section card bg-base-100 shadow-lg border border-base-300 overflow-hidden">
+        <div class="bg-base-300/40 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">5. Contact us</h2>
+            <p class="text-sm text-base-content/70 mt-1">Public form — no login. Admins read submissions in section 6.</p>
+        </div>
+        <div class="card-body gap-4">
+            <form id="form-message" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Full name <span class="text-error">*</span></span>
+                    <input name="fullname" class="input input-bordered" required placeholder="Your name"/>
+                </label>
+                <label class="form-control">
+                    <span class="label-text font-medium">Email <span class="text-error">*</span></span>
+                    <input name="email" type="email" class="input input-bordered" required placeholder="you@example.com"/>
+                </label>
+                <label class="form-control">
+                    <span class="label-text font-medium">Phone <span class="text-base-content/50 font-normal">(optional)</span></span>
+                    <input name="phone" class="input input-bordered" placeholder="+44…"/>
+                </label>
+                <label class="form-control md:col-span-2">
+                    <span class="label-text font-medium">Message <span class="text-error">*</span></span>
+                    <textarea name="content" class="textarea textarea-bordered min-h-[7rem]" rows="4" required placeholder="Your question or feedback"></textarea>
+                </label>
+                <div class="md:col-span-2">
+                    <button type="submit" class="btn btn-secondary">Send message</button>
+                </div>
+            </form>
+            <div id="message-alert" class="alert hidden text-sm" role="status"></div>
+        </div>
+    </section>
+
+    <!-- Admin messages -->
+    <section id="admin-messages-section" class="page-section card bg-base-100 shadow-lg border border-error/20 overflow-hidden hidden" aria-hidden="true">
+        <div class="bg-error/15 px-6 py-3 border-b border-base-300">
+            <h2 class="text-xl font-bold text-base-content">6. Contact inbox <span class="text-sm font-normal text-error">(Admin)</span></h2>
+            <p class="text-sm text-base-content/70 mt-1">Load messages sent from the contact form.</p>
+        </div>
+        <div class="card-body gap-4">
+            <button type="button" id="btn-load-admin-messages" class="btn btn-error btn-sm w-fit">Load messages</button>
+            <div id="admin-messages-list" class="rounded-box bg-base-200/50 p-4 border border-base-300 min-h-[2rem]"></div>
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="text-center py-6 px-2 rounded-box bg-base-100 border border-base-300 shadow" aria-label="About">
+        <h2 class="text-lg font-bold text-base-content">Built for Assessment 2</h2>
+        <p class="text-sm text-base-content/70 max-w-xl mx-auto mt-2">SQLite database, EF Core, bearer tokens, and role rules on <span class="kbd-path">/api/v2</span>.</p>
+    </section>
+</main>
+
+<footer class="footer footer-center bg-base-300/80 text-base-content border-t border-base-300 py-10 px-4 mt-auto">
+    <aside class="max-w-md">
+        <p class="font-semibold">Event App</p>
+        <p class="text-sm opacity-80 mt-1">SOFT20181 · Event booking UI</p>
+        <p class="text-sm mt-2"><a class="link link-hover" href="/docs/index.html">API v2 reference</a></p>
+    </aside>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
