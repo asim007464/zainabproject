@@ -4,6 +4,8 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <!-- Skip NU1301 when machine NuGet points at a missing VS Shared\NuGetPackages folder. -->
+        <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
     </PropertyGroup>
 
     <ItemGroup>
